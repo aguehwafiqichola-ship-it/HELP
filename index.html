@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Digital — Démarrez votre projet</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --ink: #0d0d12;
+      --ink2: #1a1a24;
+      --ink3: #252535;
+      --cream: #f5f3ee;
+      --cream2: #ede9e0;
+      --gold: #c9a84c;
+      --gold2: #e8c97a;
+      --muted: #8a8998;
+      --green: #25D366;
+      --r: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none
+    }
+
+    #cursor {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width .3s, height .3s;
+      mix-blend-mode: difference
+    }
+
+    #cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, .45);
+      position: fixed;
+      z-index: 9998;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: left .1s ease, top .1s ease
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    }
+
+    .vline {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(201, 168, 76, .06);
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 28px 100px
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 80px
+    }
+
+    @media(max-width:680px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .hero-vis {
+        display: none
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      font-weight: 500
+    }
+
+    .eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold)
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.07;
+      margin-bottom: 18px
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold)
+    }
+
+    .hero-p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 300px
+    }
+
+    .hero-vis {
+      position: relative;
+      height: 310px
+    }
+
+    .himg-a {
+      width: 200px;
+      height: 260px;
+      border-radius: 100px 100px 18px 18px;
+      object-fit: cover;
+      position: absolute;
+      right: 0;
+      top: 0;
+      border: 3px solid var(--ink3)
+    }
+
+    .himg-b {
+      width: 130px;
+      height: 155px;
+      border-radius: 14px;
+      object-fit: cover;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      border: 3px solid var(--ink3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 70px;
+      top: 55px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 28px rgba(201, 168, 76, .4);
+      animation: float 4s ease-in-out infinite
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-7px)
+      }
+    }
+
+    /* ── PROGRESS ── */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      margin-bottom: 52px
+    }
+
+    .prog-step {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .prog-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all .4s;
+      flex-shrink: 0;
+      font-family: 'Playfair Display', serif
+    }
+
+    .prog-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap
+    }
+
+    .prog-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, .07);
+      margin: 0 10px;
+      transition: background .4s
+    }
+
+    .prog-step.active .prog-dot {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 0 0 18px rgba(201, 168, 76, .5)
+    }
+
+    .prog-step.active .prog-lbl {
+      color: var(--cream)
+    }
+
+    .prog-step.done .prog-dot {
+      border-color: var(--gold2);
+      background: rgba(201, 168, 76, .12);
+      color: var(--gold2)
+    }
+
+    .prog-step.done .prog-lbl {
+      color: var(--gold2)
+    }
+
+    .prog-line.done {
+      background: var(--gold)
+    }
+
+    /* ── STEPS ── */
+    .step {
+      display: none;
+      animation: rise .45s cubic-bezier(.22, .68, 0, 1.15) both
+    }
+
+    .step.active {
+      display: block
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      font-weight: 900;
+      color: rgba(201, 168, 76, .06);
+      line-height: 1;
+      display: block;
+      margin-bottom: -14px
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 7px
+    }
+
+    .step-sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 32px
+    }
+
+    /* ── SERVICE CARDS ── */
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px
+    }
+
+    @media(max-width:600px) {
+      .srv-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .srv {
+      position: relative;
+      border-radius: var(--r);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .35s cubic-bezier(.22, .68, 0, 1.2);
+      aspect-ratio: 3/4;
+      background: var(--ink2)
+    }
+
+    .srv img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease, filter .35s;
+      filter: brightness(.52) saturate(.75)
+    }
+
+    .srv:hover img {
+      transform: scale(1.06);
+      filter: brightness(.68) saturate(1)
+    }
+
+    .srv.sel img {
+      filter: brightness(.6) saturate(1.2)
+    }
+
+    .srv::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 13, 18, .95) 0%, rgba(13, 13, 18, .15) 60%, transparent 100%)
+    }
+
+    .srv-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 12px;
+      z-index: 2
+    }
+
+    .srv-icon {
+      font-size: 20px;
+      margin-bottom: 5px;
+      display: block
+    }
+
+    .srv-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+      line-height: 1.2
+    }
+
+    .srv-hint {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.4
+    }
+
+    .srv-chk {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(.5);
+      transition: all .3s cubic-bezier(.22, .68, 0, 1.2)
+    }
+
+    .srv-chk svg {
+      width: 10px;
+      height: 10px;
+      fill: var(--ink)
+    }
+
+    .srv.sel .srv-chk {
+      opacity: 1;
+      transform: scale(1)
+    }
+
+    .srv.sel {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 16px 48px rgba(201, 168, 76, .18)
+    }
+
+    /* ── CHIPS ── */
+    .chips-sec {
+      display: none;
+      margin-bottom: 22px;
+      animation: rise .3s ease both
+    }
+
+    .chips-sec.on {
+      display: block
+    }
+
+    .chips-lbl {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 500
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .chip {
+      background: var(--ink2);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .2s
+    }
+
+    .chip:hover {
+      border-color: rgba(201, 168, 76, .4);
+      color: var(--cream)
+    }
+
+    .chip.sel {
+      background: rgba(201, 168, 76, .12);
+      border-color: var(--gold);
+      color: var(--gold)
+    }
+
+    /* ── SUGGESTIONS ── */
+    .sug-sec {
+      display: none;
+      margin-bottom: 24px;
+      animation: rise .4s ease both
+    }
+
+    .sug-sec.on {
+      display: block
+    }
+
+    .sug-lbl {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 500
+    }
+
+    .sug-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none
+    }
+
+    .sug-row::-webkit-scrollbar {
+      display: none
+    }
+
+    .sug-card {
+      flex-shrink: 0;
+      width: 168px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, .06);
+      background: var(--ink2);
+      cursor: pointer;
+      transition: all .3s
+    }
+
+    .sug-card:hover {
+      border-color: rgba(201, 168, 76, .4);
+      transform: translateY(-3px)
+    }
+
+    .sug-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.65)
+    }
+
+    .sug-body {
+      padding: 9px 11px
+    }
+
+    .sug-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 2px
+    }
+
+    .sug-tag {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    /* ── RESPONSE BLOCK ── */
+    .resp {
+      position: relative;
+      background: var(--ink2);
+      border-radius: var(--r);
+      padding: 24px 24px 24px 32px;
+      margin-bottom: 26px;
+      overflow: hidden;
+      display: none;
+      animation: rise .4s ease both
+    }
+
+    .resp.on {
+      display: flex;
+      gap: 14px
+    }
+
+    .resp::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--gold), var(--gold2));
+      border-radius: 4px 0 0 4px
+    }
+
+    .resp-ava {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid var(--gold)
+    }
+
+    .resp-inner {
+      flex: 1
+    }
+
+    .resp-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .05em;
+      margin-bottom: 7px
+    }
+
+    .resp-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #c5c4d6
+    }
+
+    /* ── BUDGET ── */
+    .bud-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px
+    }
+
+    .bud {
+      background: var(--ink2);
+      border: 1.5px solid rgba(255, 255, 255, .06);
+      border-radius: var(--r);
+      padding: 18px;
+      cursor: pointer;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .bud:hover {
+      border-color: rgba(201, 168, 76, .3)
+    }
+
+    .bud.sel {
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, .07);
+      box-shadow: 0 0 0 1px var(--gold)
+    }
+
+    .bud-img {
+      width: 100%;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      filter: brightness(.55) saturate(.6)
+    }
+
+    .bud-chk {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(.5);
+      transition: all .3s cubic-bezier(.22, .68, 0, 1.2)
+    }
+
+    .bud-chk svg {
+      width: 9px;
+      height: 9px;
+      fill: var(--ink)
+    }
+
+    .bud.sel .bud-chk {
+      opacity: 1;
+      transform: scale(1)
+    }
+
+    .bud-amt {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 3px
+    }
+
+    .bud-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    /* ── DELAI PILLS ── */
+    .delai-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px
+    }
+
+    .dp {
+      background: var(--ink2);
+      border: 1.5px solid rgba(255, 255, 255, .07);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .2s
+    }
+
+    .dp:hover {
+      border-color: rgba(201, 168, 76, .35);
+      color: var(--cream)
+    }
+
+    .dp.sel {
+      background: rgba(201, 168, 76, .12);
+      border-color: var(--gold);
+      color: var(--gold)
+    }
+
+    /* ── FORM ── */
+    .frow {
+      margin-bottom: 18px
+    }
+
+    .flbl {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 9px;
+      font-weight: 500
+    }
+
+    .finp,
+    .fsel,
+    .ftxt {
+      width: 100%;
+      background: var(--ink2);
+      border: 1.5px solid rgba(255, 255, 255, .07);
+      border-radius: 12px;
+      padding: 13px 17px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      -webkit-appearance: none
+    }
+
+    .finp:focus,
+    .fsel:focus,
+    .ftxt:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 168, 76, .1)
+    }
+
+    .finp::placeholder,
+    .ftxt::placeholder {
+      color: rgba(255, 255, 255, .17)
+    }
+
+    .fsel option {
+      background: var(--ink2);
+      color: var(--cream)
+    }
+
+    .ftxt {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.6
+    }
+
+    .ferr {
+      display: none;
+      font-size: 12px;
+      color: #f07070;
+      margin-top: 5px
+    }
+
+    /* ── BUTTONS ── */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .25s;
+      box-shadow: 0 8px 28px rgba(201, 168, 76, .35);
+      letter-spacing: .02em
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(201, 168, 76, .5)
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid rgba(255, 255, 255, .08);
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, .2);
+      color: var(--cream)
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      box-shadow: 0 8px 36px rgba(37, 211, 102, .4)
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 44px rgba(37, 211, 102, .55)
+    }
+
+    .btn-wa svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      flex-shrink: 0
+    }
+
+    /* ── SUMMARY ── */
+    .sum-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: var(--r);
+      margin-bottom: 18px;
+      filter: brightness(.62) saturate(.85)
+    }
+
+    .sum-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px
+    }
+
+    @media(max-width:520px) {
+      .sum-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .sum-card {
+      background: var(--ink2);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 14px;
+      padding: 18px
+    }
+
+    .sum-card.hl {
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, .07)
+    }
+
+    .sum-lbl {
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500
+    }
+
+    .sum-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cream)
+    }
+
+    .sum-card.hl .sum-val {
+      color: var(--gold)
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6
+    }
+
+    /* floating dots */
+    .dots {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, .05);
+      animation: drift 22s ease-in-out infinite
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      40% {
+        transform: translate(28px, -18px)
+      }
+
+      75% {
+        transform: translate(-16px, 26px)
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div class="vline" style="left:56px"></div>
+  <div class="vline" style="right:56px"></div>
+  <div class="dots">
+    <div class="dot" style="width:320px;height:320px;top:-100px;right:-80px;animation-delay:0s"></div>
+    <div class="dot" style="width:200px;height:200px;bottom:80px;left:-60px;animation-delay:8s"></div>
+    <div class="dot" style="width:140px;height:140px;top:55%;right:18%;animation-delay:15s"></div>
+  </div>
+
+  <div class="shell">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span>Studio Digital · Cotonou</div>
+        <h1>Votre projet<br><em>mérite</em><br>le meilleur.</h1>
+        <p class="hero-p">Dites-moi ce dont vous avez besoin en quelques clics. Je vous réponds personnellement et on
+          construit quelque chose d'exceptionnel ensemble.</p>
+      </div>
+      <div class="hero-vis">
+        <img class="himg-a"
+          src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=440&h=560&fit=crop&auto=format&q=80" alt=""
+          loading="lazy">
+        <img class="himg-b"
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=260&h=320&fit=crop&auto=format&q=80"
+          alt="" loading="lazy">
+        <div class="hero-badge">✦ Disponible maintenant</div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="prog-wrap" id="pw">
+      <div class="prog-step active" id="ps1">
+        <div class="prog-dot">I</div><span class="prog-lbl">Service</span>
+      </div>
+      <div class="prog-line" id="pl1"></div>
+      <div class="prog-step" id="ps2">
+        <div class="prog-dot">II</div><span class="prog-lbl">Détails</span>
+      </div>
+      <div class="prog-line" id="pl2"></div>
+      <div class="prog-step" id="ps3">
+        <div class="prog-dot">III</div><span class="prog-lbl">Contact</span>
+      </div>
+      <div class="prog-line" id="pl3"></div>
+      <div class="prog-step" id="ps4">
+        <div class="prog-dot">IV</div><span class="prog-lbl">Résumé</span>
+      </div>
+    </div>
+
+    <!-- ══ STEP 1 ══ -->
+    <div class="step active" id="step-1">
+      <span class="step-num">01</span>
+      <div class="step-title">Quel service cherchez-vous ?</div>
+      <div class="step-sub">Cliquez sur la carte qui correspond à votre besoin.</div>
+
+      <div class="srv-grid">
+        <div class="srv" data-k="site-web" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">🌐</span>
+            <div class="srv-name">Site Web</div>
+            <div class="srv-hint">Vitrine, portfolio, blog</div>
+          </div>
+        </div>
+        <div class="srv" data-k="application" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">📱</span>
+            <div class="srv-name">Application</div>
+            <div class="srv-hint">Web app, SaaS, mobile</div>
+          </div>
+        </div>
+        <div class="srv" data-k="amelioration" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">⚡</span>
+            <div class="srv-name">Amélioration</div>
+            <div class="srv-hint">Refonte, optimisation</div>
+          </div>
+        </div>
+        <div class="srv" data-k="ecommerce" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">🛒</span>
+            <div class="srv-name">E-commerce</div>
+            <div class="srv-hint">Boutique en ligne</div>
+          </div>
+        </div>
+        <div class="srv" data-k="aide-digitale" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">🧭</span>
+            <div class="srv-name">Aide digitale</div>
+            <div class="srv-hint">Conseil, stratégie</div>
+          </div>
+        </div>
+        <div class="srv" data-k="automatisation" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">🤖</span>
+            <div class="srv-name">Automatisation</div>
+            <div class="srv-hint">Bots, scripts, APIs</div>
+          </div>
+        </div>
+        <div class="srv" data-k="seo" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">📈</span>
+            <div class="srv-name">SEO & Marketing</div>
+            <div class="srv-hint">Visibilité, analytics</div>
+          </div>
+        </div>
+        <div class="srv" data-k="autre" onclick="selSrv(this)">
+          <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=400&h=540&fit=crop&auto=format&q=75"
+            alt="" loading="lazy">
+          <div class="srv-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="srv-body"><span class="srv-icon">✨</span>
+            <div class="srv-name">Autre besoin</div>
+            <div class="srv-hint">Discutons-en</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips-sec" id="chips-sec">
+        <div class="chips-lbl">Précisez votre besoin :</div>
+        <div class="chips" id="chips-box"></div>
+      </div>
+
+      <div class="sug-sec" id="sug-sec">
+        <div class="sug-lbl">✦ Inspirations — projets similaires</div>
+        <div class="sug-row" id="sug-row"></div>
+      </div>
+
+      <div class="resp" id="rb1">
+        <img class="resp-ava" src="image de WA.jpg" alt="">
+        <div class="resp-inner">
+          <div class="resp-name">Ma réponse personnalisée</div>
+          <div class="resp-text" id="rt1"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-gold" id="btn1" style="display:none" onclick="go(2)">Continuer →</button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 2 ══ -->
+    <div class="step" id="step-2">
+      <span class="step-num">02</span>
+      <div class="step-title">Parlez-moi de votre projet</div>
+      <div class="step-sub">Budget, délai, et quelques mots sur votre vision.</div>
+
+      <div class="bud-grid">
+        <div class="bud" data-b="micro" onclick="selBud(this)">
+          <img class="bud-img"
+            src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=360&h=144&fit=crop&auto=format&q=75"
+            alt="">
+          <div class="bud-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="bud-amt">Petit budget</div>
+          <div class="bud-desc">Moins de 100 000 FCFA<br>Idéal pour démarrer</div>
+        </div>
+        <div class="bud" data-b="moyen" onclick="selBud(this)">
+          <img class="bud-img"
+            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=360&h=144&fit=crop&auto=format&q=75"
+            alt="">
+          <div class="bud-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="bud-amt">Budget moyen</div>
+          <div class="bud-desc">100k – 500k FCFA<br>Projet complet</div>
+        </div>
+        <div class="bud" data-b="large" onclick="selBud(this)">
+          <img class="bud-img"
+            src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=360&h=144&fit=crop&auto=format&q=75"
+            alt="">
+          <div class="bud-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="bud-amt">Grand projet</div>
+          <div class="bud-desc">Plus de 500 000 FCFA<br>Sur mesure complet</div>
+        </div>
+        <div class="bud" data-b="inconnu" onclick="selBud(this)">
+          <img class="bud-img"
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=360&h=144&fit=crop&auto=format&q=75"
+            alt="">
+          <div class="bud-chk"><svg viewBox="0 0 12 12">
+              <polyline points="2,6 5,9 10,3" stroke-width="2.2" stroke="#0d0d12" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" />
+            </svg></div>
+          <div class="bud-amt">À définir</div>
+          <div class="bud-desc">On en discute ensemble<br>Pas de pression</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="flbl">Délai souhaité</div>
+        <div class="delai-pills">
+          <div class="dp" data-d="urgent" onclick="selD(this)">🔥 Urgent &lt; 2 semaines</div>
+          <div class="dp" data-d="court" onclick="selD(this)">📅 1 mois</div>
+          <div class="dp" data-d="moyen" onclick="selD(this)">🗓 2–3 mois</div>
+          <div class="dp" data-d="flexible" onclick="selD(this)">🌊 Flexible</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label class="flbl">Décrivez votre vision (optionnel)</label>
+        <textarea class="ftxt" id="desc"
+          placeholder="Ex : Je veux un site pour mon restaurant avec un menu interactif, des réservations en ligne et une galerie photos…"></textarea>
+      </div>
+
+      <div class="resp" id="rb2">
+        <img class="resp-ava" src="image de WA.jpg" alt="">
+        <div class="resp-inner">
+          <div class="resp-name">Ma réponse</div>
+          <div class="resp-text" id="rt2"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="go(1)">← Retour</button>
+        <button class="btn-gold" onclick="go(3)">Continuer →</button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 3 ══ -->
+    <div class="step" id="step-3">
+      <span class="step-num">03</span>
+      <div class="step-title">Vos coordonnées</div>
+      <div class="step-sub">Je vous contacterai directement sur WhatsApp. Aucun spam, promis.</div>
+
+      <div class="frow">
+        <label class="flbl">Votre prénom *</label>
+        <input class="finp" id="prenom" type="text" placeholder="Kofi, Amina, Jean-Marc…">
+        <div class="ferr" id="ep">Merci d'indiquer votre prénom.</div>
+      </div>
+      <div class="frow">
+        <label class="flbl">Numéro WhatsApp *</label>
+        <input class="finp" id="wanum" type="tel" placeholder="+229 97 00 00 00">
+        <div class="ferr" id="ew">Merci d'indiquer un numéro valide.</div>
+      </div>
+      <div class="frow">
+        <label class="flbl">Pays</label>
+        <select class="fsel" id="pays">
+          <option value="BJ">🇧🇯 Bénin</option>
+          <option value="SN">🇸🇳 Sénégal</option>
+          <option value="CI">🇨🇮 Côte d'Ivoire</option>
+          <option value="TG">🇹🇬 Togo</option>
+          <option value="GH">🇬🇭 Ghana</option>
+          <option value="NG">🇳🇬 Nigeria</option>
+          <option value="CM">🇨🇲 Cameroun</option>
+          <option value="FR">🇫🇷 France</option>
+          <option value="AU">🌍 Autre</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="go(2)">← Retour</button>
+        <button class="btn-gold" onclick="go(4)">Voir le résumé →</button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 4 ══ -->
+    <div class="step" id="step-4">
+      <span class="step-num">04</span>
+      <div class="step-title">Tout est prêt ✦</div>
+      <div class="step-sub">Vérifiez votre demande et envoyez-la directement sur WhatsApp.</div>
+
+      <img class="sum-img" id="sim" src="" alt="">
+      <div class="sum-grid" id="sgrid"></div>
+
+      <div class="resp on" id="rb-fin">
+        <img class="resp-ava" src="image de WA.jpg" alt="">
+
+        : <div class="resp-inner">
+          <div class="resp-name">Message pour vous</div>
+          <div class="resp-text" id="rt-fin"></div>
+        </div>
+      </div>
+
+      <p class="note">En cliquant ci-dessous, vous serez redirigé vers WhatsApp avec votre demande pré-remplie.</p>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="go(3)">← Modifier</button>
+        <a class="btn-wa" id="wa-link" href="#" target="_blank">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Envoyer sur WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const MY_WA = "2290157541851"; // ← REMPLACEZ PAR VOTRE VRAI NUMÉRO
+
+    // cursor
+    const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px' });
+    document.querySelectorAll('button,a,.srv,.bud,.chip,.dp,.sug-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cur.style.width = '18px'; cur.style.height = '18px' });
+      el.addEventListener('mouseleave', () => { cur.style.width = '10px'; cur.style.height = '10px' });
+    });
+
+    const D = {
+      "site-web": {
+        label: "Site Web", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Site vitrine", "Portfolio", "Blog", "Landing page", "Site d'entreprise", "Site éducatif"],
+        resp: "Super ! La création de sites web est ma spécialité. Je crée des sites modernes, ultra-rapides et optimisés SEO, déployés sur Vercel. Design sur mesure, responsive sur tous les écrans, et formulaire de contact inclus.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=336&h=200&fit=crop&q=75", t: "Site vitrine restaurant", tag: "Populaire" }, { img: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=336&h=200&fit=crop&q=75", t: "Portfolio créatif", tag: "Design" }, { img: "https://images.unsplash.com/photo-1555421689-491a97ff2040?w=336&h=200&fit=crop&q=75", t: "Landing page startup", tag: "Conversion" }, { img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=336&h=200&fit=crop&q=75", t: "Blog professionnel", tag: "Contenu" }]
+      },
+      "application": {
+        label: "Application", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["App web React/Next.js", "Dashboard", "SaaS", "PWA mobile", "API / Backend", "Espace membres"],
+        resp: "Excellent ! Je développe des applications avec React, Next.js et Node.js — scalables, rapides et bien architecturées, déployées sur Vercel. Dashboard, SaaS ou app mobile progressive, je livre du code propre et maintenable.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=336&h=200&fit=crop&q=75", t: "Dashboard analytics", tag: "SaaS" }, { img: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=336&h=200&fit=crop&q=75", t: "App de gestion", tag: "Productivité" }, { img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=336&h=200&fit=crop&q=75", t: "Chatbot IA", tag: "Intelligence" }]
+      },
+      "amelioration": {
+        label: "Amélioration", img: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Refonte visuelle", "Optimisation vitesse", "Migration technologique", "Correction bugs", "Nouvelles fonctionnalités", "Accessibilité"],
+        resp: "Améliorer l'existant est souvent plus efficace que repartir de zéro. J'audite votre code, identifie les frictions et propose des améliorations concrètes. Refonte UI, migration Next.js ou simple gain de performance.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=336&h=200&fit=crop&q=75", t: "Refonte UI/UX", tag: "Design" }, { img: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=336&h=200&fit=crop&q=75", t: "Optimisation performance", tag: "Vitesse" }]
+      },
+      "ecommerce": {
+        label: "E-commerce", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Boutique custom", "WooCommerce", "Orange Money / Wave", "Catalogue produits", "Gestion commandes", "Marketplace"],
+        resp: "Je crée des boutiques optimisées pour la conversion, avec intégration des paiements africains (Orange Money, MTN MoMo, Wave) et internationaux (Stripe). Rapide, sécurisé et facile à administrer sans connaissances techniques.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=336&h=200&fit=crop&q=75", t: "Boutique mode & beauté", tag: "Populaire" }, { img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=336&h=200&fit=crop&q=75", t: "Épicerie en ligne", tag: "Alimentaire" }, { img: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=336&h=200&fit=crop&q=75", t: "Marketplace artisans", tag: "Local" }]
+      },
+      "aide-digitale": {
+        label: "Aide digitale", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Conseil stratégique", "Formation web", "Audit digital", "Présence en ligne", "Outils de gestion", "Transformation numérique"],
+        resp: "Je propose un accompagnement digital bienveillant et adapté à votre niveau. Choix des outils, mise en place, formation et suivi — l'objectif est de vous rendre autonome et votre activité plus visible.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=336&h=200&fit=crop&q=75", t: "Formation équipe", tag: "Éducation" }, { img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=336&h=200&fit=crop&q=75", t: "Audit numérique", tag: "Stratégie" }]
+      },
+      "automatisation": {
+        label: "Automatisation", img: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Scripts Python/Node", "Chatbot WhatsApp", "Intégration API", "Workflows Make/Zapier", "SMS automatique", "Google Sheets auto"],
+        resp: "L'automatisation peut vous faire gagner des heures chaque semaine ! Bots, scripts et workflows sur mesure : envois automatiques, intégrations CRM, chatbots WhatsApp, scraping… Des solutions pragmatiques adaptées à votre budget.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=336&h=200&fit=crop&q=75", t: "Bot WhatsApp business", tag: "Populaire" }, { img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=336&h=200&fit=crop&q=75", t: "Workflow automatisé", tag: "Productivité" }]
+      },
+      "seo": {
+        label: "SEO & Marketing", img: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Audit SEO complet", "Rédaction de contenu", "Google Ads", "Réseaux sociaux", "Email marketing", "Analytics & rapports"],
+        resp: "Être visible sur Google est essentiel. J'audite votre présence en ligne, optimise votre site pour les moteurs de recherche et mets en place des campagnes ciblées. Chaque action est mesurée pour maximiser votre ROI.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=336&h=200&fit=crop&q=75", t: "Stratégie de contenu", tag: "Long terme" }, { img: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=336&h=200&fit=crop&q=75", t: "Campagne réseaux sociaux", tag: "Visibilité" }]
+      },
+      "autre": {
+        label: "Autre besoin", img: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=880&h=300&fit=crop&auto=format&q=80",
+        chips: ["Idée à développer", "Projet complexe", "Consultation", "Urgence", "Partenariat"],
+        resp: "Votre projet est unique et j'adore les défis ! Même si votre besoin ne rentre pas dans une case standard, je suis là pour trouver la meilleure solution. Décrivez votre idée et on trouve l'approche la plus adaptée ensemble.",
+        sugs: [{ img: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=336&h=200&fit=crop&q=75", t: "Idée innovante", tag: "Créatif" }]
+      }
+    };
+
+    const BUDGETS = { micro: "Petit budget parfait pour démarrer — j'ai des formules adaptées sans sacrifier la qualité.", moyen: "Un budget intermédiaire permet de réaliser un beau projet complet avec toutes les fonctionnalités essentielles.", large: "Un grand projet mérite une solution robuste, scalable et entièrement sur mesure.", inconnu: "Pas de problème ! Je serai transparent sur les coûts dès notre premier échange. On définit ensemble." };
+    const DELAIS = { urgent: { l: "Urgent (< 2 sem.)", r: "Compris ! Je m'organise pour une livraison rapide. Contactez-moi vite pour définir les priorités ensemble." }, court: { l: "1 mois", r: "Un mois est un délai raisonnable pour la plupart des projets. Je m'engage à respecter l'échéance." }, moyen: { l: "2–3 mois", r: "Ce délai permet un travail soigné avec des allers-retours pour un résultat vraiment optimal." }, flexible: { l: "Flexible", r: "Avec du temps, on peaufine chaque détail. Idéal pour un résultat exceptionnel." } };
+
+    let S = { srv: null, chip: null, budget: null, delai: null, prenom: '', wa: '', pays: 'BJ', desc: '' };
+
+    function selSrv(card) {
+      document.querySelectorAll('.srv').forEach(c => c.classList.remove('sel'));
+      card.classList.add('sel');
+      const k = card.dataset.k; S.srv = k; S.chip = null;
+      const d = D[k];
+      // chips
+      document.getElementById('chips-box').innerHTML = d.chips.map(c => `<div class="chip" onclick="selChip(this,'${c}')">${c}</div>`).join('');
+      document.getElementById('chips-sec').classList.add('on');
+      // suggestions
+      document.getElementById('sug-row').innerHTML = d.sugs.map(s => `<div class="sug-card"><img src="${s.img}" alt="${s.t}" loading="lazy"><div class="sug-body"><div class="sug-title">${s.t}</div><div class="sug-tag">${s.tag}</div></div></div>`).join('');
+      document.getElementById('sug-sec').classList.add('on');
+      // response
+      document.getElementById('rt1').textContent = d.resp;
+      document.getElementById('rb1').classList.add('on');
+      document.getElementById('btn1').style.display = 'inline-flex';
+    }
+    function selChip(el, v) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('sel')); el.classList.add('sel'); S.chip = v }
+    function selBud(card) { document.querySelectorAll('.bud').forEach(c => c.classList.remove('sel')); card.classList.add('sel'); S.budget = card.dataset.b; upd2() }
+    function selD(el) { document.querySelectorAll('.dp').forEach(p => p.classList.remove('sel')); el.classList.add('sel'); S.delai = el.dataset.d; upd2() }
+    function upd2() {
+      if (!S.budget && !S.delai) return;
+      let t = '';
+      if (S.budget) t += BUDGETS[S.budget] + ' ';
+      if (S.delai) t += DELAIS[S.delai].r;
+      document.getElementById('rt2').textContent = t.trim();
+      document.getElementById('rb2').classList.add('on');
+    }
+
+    function go(n) {
+      if (n === 4) {
+        const p = document.getElementById('prenom').value.trim();
+        const w = document.getElementById('wanum').value.trim();
+        let ok = true;
+        if (!p) { document.getElementById('ep').style.display = 'block'; ok = false } else document.getElementById('ep').style.display = 'none';
+        if (!w) { document.getElementById('ew').style.display = 'block'; ok = false } else document.getElementById('ew').style.display = 'none';
+        if (!ok) return;
+        S.prenom = p; S.wa = w; S.pays = document.getElementById('pays').value; S.desc = document.getElementById('desc').value.trim();
+        buildSum();
+      }
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      for (let i = 1; i <= 4; i++) {
+        const ps = document.getElementById('ps' + i);
+        ps.classList.remove('active', 'done');
+        if (i < n) ps.classList.add('done');
+        else if (i === n) ps.classList.add('active');
+        if (i <= 3) document.getElementById('pl' + i).classList.toggle('done', i < n);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildSum() {
+      const d = D[S.srv] || {};
+      document.getElementById('sim').src = d.img || '';
+      const dl = S.delai ? DELAIS[S.delai].l : 'Non précisé';
+      const bl = S.budget ? document.querySelector(`[data-b="${S.budget}"] .bud-amt`)?.textContent : 'Non précisé';
+      const rows = [{ l: 'Prénom', v: S.prenom, h: true }, { l: 'Service', v: d.label || '—', h: false }, { l: 'Précision', v: S.chip || 'Non précisé', h: false }, { l: 'Budget', v: bl || 'Non précisé', h: false }, { l: 'Délai', v: dl, h: false }, { l: 'Pays', v: S.pays, h: false }];
+      document.getElementById('sgrid').innerHTML = rows.map(r => `<div class="sum-card${r.h ? ' hl' : ''}"><div class="sum-lbl">${r.l}</div><div class="sum-val">${r.v}</div></div>`).join('');
+      document.getElementById('rt-fin').textContent = `Bonjour ${S.prenom} ! Merci pour votre confiance. J'ai bien reçu votre demande concernant "${d.label || 'votre projet'}". Je vous contacterai très rapidement sur WhatsApp pour discuter des détails et vous proposer une approche personnalisée. À très vite !`;
+      const chip = S.chip ? ` — ${S.chip}` : '';
+      const desc = S.desc ? `\n\n📝 Vision : ${S.desc}` : '';
+      const msg = `Bonjour ! Je m'appelle *${S.prenom}* 👋\n\nJe suis intéressé(e) par : *${d.label || 'votre service'}${chip}*\n\n💰 Budget : ${bl || 'à définir'}\n⏱ Délai : ${dl}\n🌍 Pays : ${S.pays}${desc}\n\nMerci !`;
+      document.getElementById('wa-link').href = `https://wa.me/${MY_WA}?text=${encodeURIComponent(msg)}`;
+    }
+  </script>
+</body>
+
+</html>
